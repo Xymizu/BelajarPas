@@ -62,12 +62,13 @@ export function getStoredUtm(): UtmParams {
 }
 
 export function buildQuizHref(utm: UtmParams = readAndStoreUtm()): string {
-  const params = new URLSearchParams({ start: '1' })
+  const params = new URLSearchParams()
   for (const key of UTM_KEYS) {
     const value = utm[key]
     if (value) params.set(key, value)
   }
-  return `/kuis?${params.toString()}`
+  const query = params.toString()
+  return query ? `/kuis?${query}` : '/kuis'
 }
 
 function getTrackedEvents(): string[] {
