@@ -64,7 +64,7 @@ export function QuizScreen({
         </div>
       </div>
 
-      <div className="grid w-full grid-cols-2 gap-3">
+      <div className="mt-auto grid w-full grid-cols-2 gap-3">
         <Button size="small" onClick={onPrev} disabled={index === 0}>
           Kembali
         </Button>
