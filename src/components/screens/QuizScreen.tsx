@@ -26,7 +26,7 @@ export function QuizScreen({
   onPrev,
 }: QuizScreenProps) {
   return (
-    <div className="flex w-full flex-1 flex-col items-center gap-4 pb-3">
+    <div className="flex w-full flex-1 flex-col items-center gap-4">
       <Wordmark variant="small" />
       <ProgressBadge current={index + 1} total={QUESTIONS.length} />
 
@@ -64,7 +64,7 @@ export function QuizScreen({
         </div>
       </div>
 
-      <div className="mt-auto grid w-full grid-cols-2 gap-3">
+      <div className="quiz-footer sticky bottom-0 z-10 -mx-5 -mb-4 mt-auto grid w-[calc(100%+2.5rem)] grid-cols-2 gap-3 border-t-[3px] border-ink px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
         <Button size="small" onClick={onPrev} disabled={index === 0}>
           Kembali
         </Button>
