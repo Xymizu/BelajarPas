@@ -1,11 +1,12 @@
 interface WordmarkProps {
   variant?: 'hero' | 'small'
   className?: string
+  as?: 'h1' | 'p' | 'div' | 'span'
 }
 
-export function Wordmark({ variant = 'hero', className = '' }: WordmarkProps) {
+export function Wordmark({ variant = 'hero', className = '', as }: WordmarkProps) {
   const isHero = variant === 'hero'
-  const Tag = isHero ? 'h1' : 'p'
+  const Tag = as ?? (isHero ? 'h1' : 'p')
 
   return (
     <Tag className={`wordmark-lockup ${isHero ? 'wordmark-hero' : 'wordmark-sm'} ${className}`}>

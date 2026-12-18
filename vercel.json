@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/kuis", "destination": "/index.html" },
+    { "source": "/kuis/:path*", "destination": "/index.html" }
+  ]
+}

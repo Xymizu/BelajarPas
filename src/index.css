@@ -7,8 +7,10 @@
 @theme {
   --color-green: #00b35a;
   --color-green-dot: #00a050;
+  --color-green-deep: #00753a;
   --color-green-light: #8fdb74;
   --color-cream: #f6efe0;
+  --color-cream-deep: #eadfc9;
   --color-ink: #2e2d28;
   --color-error: #e5484d;
   --color-accent-visual: #ffd84d;
@@ -101,6 +103,17 @@
     font-size: clamp(34px, 10.5vw, 40px);
   }
 
+  .bg-dots {
+    background-color: var(--color-green);
+    background-image:
+      radial-gradient(circle, var(--color-green-dot) 3px, transparent 3.5px),
+      radial-gradient(circle, var(--color-green-dot) 3px, transparent 3.5px);
+    background-size: 24px 24px;
+    background-position:
+      0 0,
+      12px 12px;
+  }
+
   .quiz-footer {
     background-color: var(--color-green);
     background-image:
@@ -110,6 +123,89 @@
     background-position:
       0 0,
       12px 12px;
+  }
+
+  .lp-hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-cream);
+    font-size: clamp(46px, 15vw, 54px);
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    -webkit-text-stroke: 3px var(--color-ink);
+    paint-order: stroke fill;
+    text-shadow:
+      2px 2px 0 var(--color-ink),
+      4px 4px 0 var(--color-ink),
+      6px 6px 0 var(--color-ink),
+      8px 8px 0 var(--color-ink);
+    transform: rotate(-2deg);
+  }
+
+  .lp-lockup {
+    transform: rotate(-3deg);
+    transform-origin: center;
+  }
+
+  .lp-lockup-hero {
+    gap: 8px;
+    font-size: 36px;
+  }
+
+  .lp-lockup-hero .wordmark-pill {
+    padding: 6px 14px;
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+
+  .lp-lockup-footer {
+    gap: 8px;
+    font-size: 20px;
+  }
+
+  .lp-lockup-footer .wordmark-word {
+    -webkit-text-stroke-width: 1.5px;
+    text-shadow:
+      1px 1px 0 var(--color-ink),
+      2px 2px 0 var(--color-ink);
+  }
+
+  .lp-lockup-footer .wordmark-pill {
+    padding: 4px 10px;
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+
+  @media (min-width: 768px) {
+    .lp-hero-title {
+      font-size: 84px;
+    }
+
+    .lp-lockup-hero {
+      gap: 14px;
+      font-size: 44px;
+    }
+
+    .lp-lockup-hero .wordmark-pill {
+      padding: 8px 20px;
+      box-shadow: 5px 5px 0 var(--color-ink);
+    }
+
+    .lp-lockup-footer {
+      gap: 10px;
+      font-size: 26px;
+    }
+
+    .lp-lockup-footer .wordmark-word {
+      -webkit-text-stroke-width: 2px;
+      text-shadow:
+        2px 2px 0 var(--color-ink),
+        4px 4px 0 var(--color-ink);
+    }
+
+    .lp-lockup-footer .wordmark-pill {
+      padding: 6px 12px;
+      box-shadow: 3px 3px 0 var(--color-ink);
+    }
   }
 
   .btn-press {
@@ -152,6 +248,12 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

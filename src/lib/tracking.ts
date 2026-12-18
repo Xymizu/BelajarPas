@@ -5,6 +5,7 @@ type UtmKey = (typeof UTM_KEYS)[number]
 export type UtmParams = Partial<Record<UtmKey, string>>
 
 const STORAGE_KEY = 'belajarpas_utm'
+const TRACKED_KEY = 'belajarpas_tracked_events'
 const PIXEL_ID = '' // isi dengan Meta Pixel ID saat siap dipasang
 
 declare global {
@@ -60,6 +61,24 @@ export function getStoredUtm(): UtmParams {
   }
 }
 
+export function buildQuizHref(utm: UtmParams = readAndStoreUtm()): string {
+  const params = new URLSearchParams({ start: '1' })
+  for (const key of UTM_KEYS) {
+    const value = utm[key]
+    if (value) params.set(key, value)
+  }
+  return `/kuis?${params.toString()}`
+}
+
+function getTrackedEvents(): string[] {
+  try {
+    const raw = sessionStorage.getItem(TRACKED_KEY)
+    return raw ? (JSON.parse(raw) as string[]) : []
+  } catch {
+    return []
+  }
+}
+
 export function trackEvent(event: TrackingEvent, params?: Record<string, unknown>): void {
   if (typeof window === 'undefined') return
   const payload = event === 'Lead' ? { ...params, ...getStoredUtm() } : params
@@ -67,4 +86,20 @@ export function trackEvent(event: TrackingEvent, params?: Record<string, unknown
     if (payload) window.fbq('track', event, payload)
     else window.fbq('track', event)
   }
+}
+
+export function trackEventOnce(
+  event: TrackingEvent,
+  params?: Record<string, unknown>,
+): boolean {
+  if (typeof window === 'undefined') return false
+  const tracked = getTrackedEvents()
+  if (tracked.includes(event)) return false
+  try {
+    sessionStorage.setItem(TRACKED_KEY, JSON.stringify([...tracked, event]))
+  } catch {
+    // storage tidak tersedia: tetap kirim event sekali di sesi ini
+  }
+  trackEvent(event, params)
+  return true
 }

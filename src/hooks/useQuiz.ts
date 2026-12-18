@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { QUESTIONS } from '../data/questions'
 import { getResult } from '../lib/scoring'
-import { trackEvent } from '../lib/tracking'
+import { trackEventOnce } from '../lib/tracking'
 import { validateForm } from '../lib/validation'
 import type {
   FormErrors,
@@ -48,7 +48,7 @@ export function useQuiz() {
   const [state, setState] = useState<QuizState>(initialState)
 
   const startQuiz = useCallback(() => {
-    trackEvent('ViewContent')
+    trackEventOnce('ViewContent')
     setState((prev) => ({
       ...prev,
       step: 'quiz',
@@ -100,7 +100,7 @@ export function useQuiz() {
     if (!result) return
     const form = { name: state.form.name.trim(), email: state.form.email.trim() }
     setState((prev) => ({ ...prev, form, errors: {}, result, step: 'result' }))
-    trackEvent('Lead', { content_name: 'BelajarPas Quiz' })
+    trackEventOnce('Lead', { content_name: 'BelajarPas Quiz' })
   }, [state.form, state.answers])
 
   const reset = useCallback(() => {
