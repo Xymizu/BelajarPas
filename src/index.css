@@ -238,6 +238,32 @@
   .quiz-enter {
     animation: quiz-in 150ms ease-out both;
   }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px) rotate(-1.5deg);
+    transition:
+      opacity 560ms ease-out,
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  .float-plus {
+    animation: float-plus 3.6s ease-in-out infinite;
+  }
+
+  .float-plus-delay {
+    animation-delay: -1.8s;
+  }
+
+  .float-lockup {
+    animation: float-lockup 4.8s ease-in-out infinite;
+  }
 }
 
 @keyframes quiz-in {
@@ -251,6 +277,26 @@
   }
 }
 
+@keyframes float-plus {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(10deg);
+  }
+}
+
+@keyframes float-lockup {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -259,6 +305,17 @@
 
 @media (prefers-reduced-motion: reduce) {
   .quiz-enter {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .float-plus,
+  .float-lockup {
     animation: none;
   }
 
